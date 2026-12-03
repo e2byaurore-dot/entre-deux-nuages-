@@ -1,8 +1,9 @@
 # Entre Deux Nuages
 
-Site du projet Entre Deux Nuages — Saint-Honoré 1500 (Matheysine, Isère).
+Sites du projet Entre Deux Nuages — Saint-Honoré 1500 (Matheysine, Isère).
 
-- **projet/** — La version publique (élus, partenaires du territoire, grand public).
-- **partenaires/** — La version destinée aux partenaires du montage (AtticorA, investisseurs).
+- **projet/** — Version publique (élus, partenaires du territoire, grand public).
+- **partenaires/** — Version destinée aux partenaires du montage (AtticorA, investisseurs).
+- **entre-deux-nuages-2/** — Ancien site (version d'il y a 6 mois), conservé.
 
-Chaque dossier contient un `index.html` autonome et ses images.
+Chaque dossier contient un `index.html` autonome.
