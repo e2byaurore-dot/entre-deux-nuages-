@@ -1,0 +1,666 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Entre Deux Nuages — Partenaires</title>
+<style>
+  /* Layout : manifeste défilant, bandes pleine largeur sur fond nuit, gutter intérieur par bande */
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&family=Dancing+Script:wght@500;600;700&display=swap');
+
+  :root{
+    --nuit:#0B1A2B;
+    --nuit-profond:#071320;
+    --nuit-doux:#12283f;
+    --or:#C9A24B;
+    --or-clair:#E4C77E;
+    --creme:#F4ECD8;
+    --creme-estompe:#c3bca8;
+    --trait:rgba(201,162,75,.18);
+    color-scheme: dark;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--nuit);
+    color:var(--creme);
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:1.25rem;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Cinzel',Georgia,serif;font-weight:500;line-height:1.22;text-wrap:balance}
+  .script{font-family:'Dancing Script',cursive;color:var(--or-clair);font-weight:600}
+
+  /* ---- NAV ---- */
+  nav{
+    position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding-block:.8rem;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+    background:rgba(7,19,32,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--trait);
+  }
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:51;background:rgba(7,19,32,.95)}
+  nav .brand{display:flex;align-items:center;gap:.6rem;font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--or-clair);line-height:1;white-space:nowrap;text-decoration:none}
+  nav .brand img{height:38px;width:auto;display:block}
+  @media(max-width:560px){nav .brand span{display:none}}
+
+  /* ---- Images ---- */
+  figure{margin:0}
+  .photo{width:100%;border-radius:4px;overflow:hidden;border:1px solid var(--trait);background:var(--nuit-profond)}
+  .photo img{display:block;width:100%;height:100%;object-fit:cover}
+  figcaption.cap{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-top:.6rem;opacity:.85}
+  .photo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.8rem 1.4rem;margin-top:2rem}
+  .photo-grid figure{display:flex;flex-direction:column;flex:1 1 240px;max-width:360px}
+  .photo-grid .photo{aspect-ratio:3/2}
+  .photo-grid figcaption.cap{margin-top:auto;padding-top:.6rem}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2rem}
+  @media(max-width:620px){.ba{grid-template-columns:1fr}}
+  .ba figure .photo{aspect-ratio:3/2}
+  .ba .label{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or-clair);margin-bottom:.5rem}
+  .band-photo{aspect-ratio:21/9;max-height:460px}
+  @media(max-width:760px){.band-photo{aspect-ratio:16/10}}
+
+  /* ---- Section éducation ---- */
+  .edu-split{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center}
+  @media(max-width:820px){.edu-split{grid-template-columns:1fr;gap:1.8rem}}
+  .edu-split p{color:var(--creme);opacity:.95}
+  .edu-split p+p{margin-top:1rem}
+  .edu-img{width:100%;border-radius:4px;overflow:hidden;border:1px solid var(--trait);aspect-ratio:3/2;position:relative;background:linear-gradient(160deg,#3a2c17,#1b2436)}
+  .edu-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .edu-img .ph-note{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center;padding:1.5rem;color:var(--or-clair)}
+  .edu-img .ph-note span{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;max-width:24ch;line-height:1.7}
+  @media(max-width:820px){.edu-img{aspect-ratio:3/2;max-height:360px}}
+  .edu-note{margin-top:2.6rem;background:rgba(201,162,75,.07);border-left:3px solid var(--or);border-radius:0 4px 4px 0;padding:1.6rem 1.8rem}
+  .edu-note p{color:var(--creme-estompe);font-style:italic;font-size:1.08rem;line-height:1.7;margin:0}
+  .edu-links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+  .edu-links a{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(201,162,75,.35);border-radius:30px;padding:.5rem 1.2rem;color:var(--or-clair);text-decoration:none;font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s}
+  .edu-links a:hover,.edu-links a:focus-visible{background:var(--or);color:var(--nuit-profond);outline:none}
+  .edu-links a::after{content:"↗";font-size:.8em;opacity:.7}
+  nav ul{display:flex;gap:1.5rem;list-style:none;align-items:center}
+  nav a{color:var(--creme-estompe);text-decoration:none;font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;transition:color .3s;white-space:nowrap}
+  nav a:hover,nav a:focus-visible{color:var(--or-clair);outline:none}
+  .nav-toggle{display:none;background:none;border:none;color:var(--or-clair);font-size:1.5rem;cursor:pointer;line-height:1}
+  @media(max-width:880px){
+    nav ul{display:none}
+    .nav-toggle{display:block}
+    nav ul.open{
+      display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--nuit-profond);
+      padding:1.4rem max(16px,env(safe-area-inset-left,0px));
+      border-bottom:1px solid var(--trait);
+    }
+    nav ul.open a{font-size:.8rem}
+  }
+
+  /* ---- Bandes ---- */
+  section{padding-block:5.5rem 5rem;position:relative}
+  .wrap{
+    max-width:1120px;margin-inline:auto;
+    padding-left:max(16px,env(safe-area-inset-left,0px));
+    padding-right:max(16px,env(safe-area-inset-right,0px));
+  }
+  .wrap-narrow{max-width:780px}
+  .nuit-profond{background:var(--nuit-profond)}
+  .nuit-doux{background:linear-gradient(180deg,var(--nuit),var(--nuit-doux))}
+
+  .eyebrow{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin-bottom:1.1rem}
+  .section-title{font-size:clamp(1.7rem,4.2vw,2.8rem);color:var(--creme);margin-bottom:1.4rem}
+  .section-title .script{display:block;font-size:1.1em;margin-top:.2rem}
+  .rule{width:64px;height:1px;background:linear-gradient(90deg,var(--or),transparent);margin-bottom:2.4rem}
+  .lead{font-size:clamp(1.15rem,2.2vw,1.45rem);font-style:italic;opacity:.94;max-width:62ch}
+  p+p{margin-top:1rem}
+  .muted{color:var(--creme-estompe)}
+
+  /* ---- Écran d'ouverture ---- */
+  .intro{
+    position:relative;overflow:hidden;
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    margin-top:calc(-1 * env(safe-area-inset-top,0px));
+    padding-top:calc(env(safe-area-inset-top,0px) + 2rem);padding-bottom:2rem;
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+    background:radial-gradient(130% 90% at 50% 20%,#102237,var(--nuit-profond) 70%)
+  }
+  .intro .intro-stars{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .intro-inner{position:relative;z-index:2;max-width:900px;display:flex;flex-direction:column;align-items:center;gap:2rem}
+  .intro img.logo{width:min(380px,76vw);height:auto;filter:drop-shadow(0 6px 30px rgba(0,0,0,.4))}
+  .intro h1{font-family:'Dancing Script',cursive;font-weight:600;color:var(--creme);font-size:clamp(2rem,6vw,4rem);line-height:1.25;letter-spacing:.01em}
+  .intro .intro-sub{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
+  .intro .down{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 1.6rem);left:50%;transform:translateX(-50%);z-index:2;color:var(--or);font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.85;transition:opacity .3s}
+  .intro .down:hover{opacity:1}
+  .intro .down .arrow{font-size:1.1rem;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  @media(prefers-reduced-motion:reduce){.intro .down .arrow{animation:none}}
+
+  /* ---- HERO ---- */
+  .hero{
+    min-height:88vh;display:flex;flex-direction:column;justify-content:center;
+    margin-top:calc(-1 * env(safe-area-inset-top,0px));
+    padding-top:calc(env(safe-area-inset-top,0px) + 7rem);
+    padding-bottom:5rem;
+    background:
+      radial-gradient(130% 80% at 50% 0%,rgba(201,162,75,.12),transparent 55%),
+      linear-gradient(180deg,var(--nuit-profond),var(--nuit) 55%,var(--nuit-doux));
+  }
+  .hero{position:relative;overflow:hidden}
+  .hero .wrap{max-width:900px;position:relative;z-index:3}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:.42}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,32,.55),rgba(11,26,43,.7) 60%,var(--nuit-doux))}
+  .starfield{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .star{position:absolute;border-radius:50%;background:var(--creme);animation:tw var(--d,4s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+  @keyframes tw{0%,100%{opacity:var(--min,.15)}50%{opacity:var(--max,.6)}}
+  @media(prefers-reduced-motion:reduce){.star{animation:none;opacity:.4}}
+  .hero .kicker{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--or);margin-bottom:1.6rem}
+  .hero h1{font-size:clamp(2.4rem,7vw,4.6rem);color:var(--creme);margin-bottom:.4rem}
+  .hero .tagline{font-family:'Dancing Script',cursive;font-size:clamp(1.7rem,4vw,2.8rem);color:var(--or-clair);margin-bottom:2rem;line-height:1.2}
+  .hero .lead{margin-bottom:2.4rem}
+  .cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{
+    display:inline-block;font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--nuit-profond);background:linear-gradient(135deg,var(--or-clair),var(--or));
+    padding:.95rem 2.2rem;border-radius:2px;text-decoration:none;border:none;cursor:pointer;
+    transition:transform .3s,box-shadow .3s;box-shadow:0 8px 28px rgba(201,162,75,.22)}
+  .btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 36px rgba(201,162,75,.35);outline:none}
+  .btn.ghost{background:transparent;color:var(--or-clair);border:1px solid var(--or);box-shadow:none}
+  .btn.ghost:hover,.btn.ghost:focus-visible{background:rgba(201,162,75,.1)}
+
+  /* ---- Citation ouverture ---- */
+  .signature{margin-top:2.6rem;font-style:italic;color:var(--creme-estompe)}
+  .signature .name{display:block;font-family:'Dancing Script',cursive;font-style:normal;font-size:1.6rem;color:var(--or-clair);margin-top:.3rem}
+
+  /* ---- Conviction : lignes ---- */
+  .sep-grid{display:grid;gap:0;margin-bottom:2.4rem}
+  .sep-line{display:flex;gap:1rem;align-items:baseline;padding-block:.85rem;border-bottom:1px solid var(--trait);font-size:1.15rem}
+  .sep-line b{color:var(--or);font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.04em;flex:0 0 11rem;font-weight:500}
+  @media(max-width:560px){.sep-line{flex-direction:column;gap:.1rem}.sep-line b{flex-basis:auto}}
+  .closing{font-size:clamp(1.3rem,3vw,1.9rem);font-style:italic;color:var(--or-clair);max-width:40ch}
+
+  /* ---- Piliers ---- */
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+  .pillar{background:rgba(18,40,63,.5);border:1px solid var(--trait);border-radius:4px;padding:2.2rem 1.9rem;transition:transform .35s,border-color .35s}
+  .pillar:hover{transform:translateY(-6px);border-color:var(--or)}
+  .pillar .n{font-family:'Cinzel',serif;font-size:2.4rem;color:rgba(201,162,75,.3);line-height:1;margin-bottom:.7rem}
+  .pillar h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;color:var(--or-clair);margin-bottom:.7rem;line-height:1.3}
+  .pillar p{font-size:1.05rem;color:var(--creme-estompe);line-height:1.65}
+
+  /* ---- Lieu / principe bâtiments ---- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr;gap:1.6rem}}
+  .building-list{display:grid;gap:1rem;margin-top:.4rem}
+  .bld{border-left:2px solid var(--or);padding:.3rem 0 .3rem 1.1rem}
+  .bld h4{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.15rem;color:var(--or-clair);letter-spacing:0;margin-bottom:.15rem}
+  .bld p{font-size:1.02rem;color:var(--creme-estompe);line-height:1.6}
+
+  /* ---- Rôles / publics ---- */
+  .role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.4rem}
+  .role{background:rgba(11,26,43,.55);border-top:2px solid var(--or);padding:1.9rem 1.6rem;border-radius:0 0 4px 4px}
+  .role h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.2rem;color:var(--or-clair);letter-spacing:0;margin-bottom:.6rem}
+  .role p{font-size:1.02rem;color:var(--creme-estompe);line-height:1.6}
+
+  /* ---- Activités / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.4rem}
+  .chips span{background:rgba(201,162,75,.07);border:1px solid rgba(201,162,75,.28);border-radius:3px;padding:.6rem 1.15rem;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--creme);transition:background .3s,color .3s}
+  .chips span:hover{background:var(--or);color:var(--nuit-profond)}
+  .activity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;margin-top:.4rem}
+  .act{padding:1.1rem 0;border-bottom:1px solid var(--trait)}
+  .act b{color:var(--or-clair);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.12rem}
+  .act span{display:block;color:var(--creme-estompe);font-size:1.02rem;line-height:1.55;margin-top:.2rem}
+
+  /* ---- Rayonnement ---- */
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.4rem}
+  .feature{background:rgba(18,40,63,.5);border:1px solid var(--trait);border-radius:4px;padding:1.9rem 1.6rem}
+  .feature .tag{font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:.7rem}
+  .feature h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.22rem;color:var(--or-clair);letter-spacing:0;margin-bottom:.6rem}
+  .feature p{font-size:1.02rem;color:var(--creme-estompe);line-height:1.6}
+
+  /* ---- Montage ---- */
+  .gov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.4rem;margin-bottom:2.2rem}
+  .gov{background:rgba(11,26,43,.55);border:1px solid var(--trait);border-radius:4px;padding:2rem 1.7rem}
+  .gov .tag{font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-bottom:.8rem}
+  .gov h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.25rem;color:var(--or-clair);letter-spacing:0;margin-bottom:.6rem;line-height:1.3}
+  .gov p{font-size:1.02rem;color:var(--creme-estompe);line-height:1.6}
+
+  table.levers{width:100%;border-collapse:collapse;margin-top:.6rem}
+  table.levers th,table.levers td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid var(--trait);vertical-align:top;font-size:1.02rem}
+  table.levers th{font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+  table.levers td:first-child{color:var(--or-clair);font-weight:600;width:38%}
+  table.levers td:last-child{color:var(--creme-estompe)}
+  .table-scroll{overflow-x:auto}
+
+  /* ---- Engagé : liste ---- */
+  .done-list{display:grid;gap:.9rem;margin-top:.4rem}
+  .done{display:flex;gap:.9rem;align-items:baseline;font-size:1.05rem;color:var(--creme-estompe)}
+  .done::before{content:"✦";color:var(--or);font-size:.8rem;flex:0 0 auto}
+  .done b{color:var(--creme);font-weight:600}
+
+  /* ---- Qui suis-je ---- */
+  .me{font-size:clamp(1.2rem,2.6vw,1.6rem);font-style:italic;color:var(--creme);max-width:46ch}
+  .me-sign{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--or-clair);margin-top:1.4rem}
+
+  /* ---- Rejoindre ---- */
+  .partners{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+  .partners span{border:1px solid rgba(201,162,75,.32);border-radius:30px;padding:.5rem 1.2rem;font-size:.98rem;font-style:italic;color:var(--creme)}
+
+  /* ---- Contact ---- */
+  form{max-width:560px;margin-top:2rem;display:grid;gap:1rem}
+  label{font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--or);display:block;margin-bottom:.35rem}
+  input,textarea{width:100%;background:rgba(18,40,63,.55);border:1px solid rgba(201,162,75,.25);border-radius:3px;padding:.85rem 1rem;color:var(--creme);font-family:'Cormorant Garamond',serif;font-size:1.08rem}
+  input:focus,textarea:focus{outline:none;border-color:var(--or)}
+  textarea{min-height:130px;resize:vertical}
+  .form-msg{color:var(--or-clair);font-style:italic}
+  .contact-mail{margin-top:1.6rem;font-size:1.1rem}
+  .contact-mail b{color:var(--or-clair);user-select:all}
+
+  footer{background:var(--nuit-profond);border-top:1px solid var(--trait);text-align:center;padding-block:3rem}
+  footer .brand{font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--or-clair);margin-bottom:1rem}
+  footer p{font-size:1rem;color:var(--creme-estompe);margin:.3rem 0}
+  footer .fine{margin-top:1.4rem;font-size:.82rem;opacity:.55}
+
+  .enter{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .enter.seen{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.enter{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+
+<nav aria-label="Navigation principale">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="Entre Deux Nuages"><span>Entre&nbsp;Deux&nbsp;Nuages</span></a>
+  <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" id="navBtn">☰</button>
+  <ul id="menu">
+    <li><a href="#lieu">Le lieu</a></li>
+    <li><a href="#conviction">La vision</a></li>
+    <li><a href="#projet">Le projet</a></li>
+    <li><a href="#piliers">Les piliers</a></li>
+    <li><a href="#education">L'éducation</a></li>
+    <li><a href="#territoire">Le territoire</a></li>
+    <li><a href="#montage">Le montage</a></li>
+    <li><a href="#rejoindre">Rejoindre</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ÉCRAN D'OUVERTURE -->
+<section class="intro" id="top">
+  <div class="intro-stars" id="introStars" aria-hidden="true"></div>
+  <div class="intro-inner">
+    <img class="logo" src="img/logo.png" alt="Entre Deux Nuages">
+    <h1>Et si nous réapprenions<br>à vivre ensemble&nbsp;?</h1>
+    <div class="intro-sub">Saint-Honoré 1500 · Matheysine</div>
+  </div>
+  <a class="down" href="#accroche"><span>Entrer</span><span class="arrow">↓</span></a>
+</section>
+
+<!-- HERO -->
+<header class="hero" id="accroche">
+  <div class="hero-bg" aria-hidden="true"><img src="img/hero-mer-nuages.jpg" alt=""></div>
+  <div class="starfield" id="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="kicker">Saint-Honoré 1500 · Matheysine, Isère</div>
+    <h1>Entre Deux Nuages</h1>
+    <div class="tagline">D'un symbole de gâchis à un joyau pour la Matheysine</div>
+    <p class="lead">Si je pouvais choisir le monde dans lequel je rêve de vivre, celui dans lequel je rêve de voir grandir mes enfants et celui dans lequel je rêve de vieillir, à quoi ressemblerait-il ? C'est ce monde que j'essaie de construire.</p>
+    <div class="cta-row">
+      <a href="#conviction" class="btn">Découvrir la vision</a>
+      <a href="#rejoindre" class="btn ghost">Rejoindre le projet</a>
+    </div>
+  </div>
+</header>
+
+<!-- LE LIEU -->
+<section id="lieu" class="nuit-profond">
+  <div class="wrap">
+    <div class="enter">
+      <div class="eyebrow">Le lieu</div>
+      <h2 class="section-title">Une station née d'un pari collectif,<span class="script">restée inachevée</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="two-col">
+      <div class="enter">
+        <p>Au-dessus de La Mure, le site de Saint-Honoré 1500 est né dans les années 1970 de la volonté du plateau matheysin de se reconvertir après la mine : remplacer le charbon par la neige. Un grand programme immobilier est lancé, puis le chantier s'arrête net en 1993 à la faillite du promoteur. Les bâtiments restent inachevés.</p>
+        <p>Des fonds publics importants ont été engagés ici sans jamais produire ce qu'ils promettaient. Connue dans toute la France comme la « station fantôme » de l'Isère, elle attire aujourd'hui photographes, explorateurs, journalistes et street-artistes.</p>
+      </div>
+      <div class="enter">
+        <p class="muted">Aujourd'hui, une quarantaine d'habitants vivent à l'année sur le site, à côté de bâtiments vides depuis plus de trente ans. Le lieu est déjà habité : le projet ne vient pas y créer la vie, mais l'enrichir.</p>
+        <p class="muted">Le propriétaire souhaite aujourd'hui céder les bâtiments et les terrains attenants. La mairie et la communauté de communes attendent un projet d'ensemble plutôt que des ventes au coup par coup.</p>
+        <p class="closing" style="margin-top:1.6rem">Le public connaît déjà l'histoire du gâchis. Il lui reste à découvrir celle de la renaissance.</p>
+      </div>
+    </div>
+    <div class="photo-grid enter">
+      <figure><div class="photo"><img src="img/site-aerien-hiver.jpg" alt="Le site de Saint-Honoré 1500 sous la neige, dominant la vallée"></div><figcaption class="cap">Le site aujourd'hui, face à la vallée</figcaption></figure>
+      <figure><div class="photo"><img src="img/batiment-b.jpg" alt="Un bâtiment inachevé, charpente ouverte sous la neige"></div><figcaption class="cap">Un bien à réhabiliter</figcaption></figure>
+      <figure><div class="photo"><img src="img/beton-soleil.jpg" alt="Béton brut face aux sommets ensoleillés"></div><figcaption class="cap">Béton brut, face aux sommets</figcaption></figure>
+      <figure><div class="photo"><img src="img/urbex-fresque.jpg" alt="Charpente à ciel ouvert et fresques d'art urbain"></div><figcaption class="cap">Charpentes ouvertes, fresques d'artistes</figcaption></figure>
+      <figure><div class="photo"><img src="img/site-automne.jpg" alt="Le site en automne face à la montagne"></div><figcaption class="cap">À l'automne, face à la montagne</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONVICTION -->
+<section id="conviction">
+  <div class="wrap">
+    <div class="enter">
+      <div class="eyebrow">Notre conviction</div>
+      <h2 class="section-title">Nous avons appris à vivre<span class="script">chacun de son côté</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="sep-grid enter">
+      <div class="sep-line"><b>Les enfants</b> apprennent entre enfants.</div>
+      <div class="sep-line"><b>Les étudiants</b> vivent entre étudiants.</div>
+      <div class="sep-line"><b>Les actifs</b> travaillent entre actifs.</div>
+      <div class="sep-line"><b>Les retraités</b> vivent souvent entre retraités.</div>
+      <div class="sep-line"><b>Les plus fragiles</b> vivent à part, dans d'autres structures.</div>
+      <div class="sep-line"><b>Les écoles</b> sont séparées de la vie.</div>
+    </div>
+    <p class="closing enter">Nous avons perdu la transmission naturelle qui existait lorsqu'une communauté vivait ensemble. Je veux la recréer.</p>
+  </div>
+</section>
+
+<!-- RICHESSE HUMAINE -->
+<section class="nuit-profond">
+  <div class="wrap wrap-narrow enter" style="text-align:center">
+    <div class="eyebrow" style="color:var(--or)">Notre plus grande richesse</div>
+    <p style="font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.4;color:var(--creme);margin-bottom:1.6rem">Notre plus grande richesse n'est pas un bâtiment.<br><span class="script" style="font-size:1.15em">Ce sont les êtres humains.</span></p>
+    <div class="chips" style="justify-content:center">
+      <span>Des compétences</span><span>Une histoire</span><span>Une expérience</span><span>Une sensibilité</span><span>Une manière de voir le monde</span>
+    </div>
+    <p class="lead" style="margin:1.8rem auto 0;font-style:italic">Un lieu où chacun retrouve sa place, transmet et apprend. Personne n'y est seulement professeur, personne seulement élève.</p>
+  </div>
+</section>
+
+<!-- LE PROJET CONCRET -->
+<section id="projet" class="nuit-profond">
+  <div class="wrap">
+    <div class="enter">
+      <div class="eyebrow">Le projet</div>
+      <h2 class="section-title">Un village éducatif<span class="script">intergénérationnel</span></h2>
+      <div class="rule"></div>
+      <figure style="margin:0 0 2rem;border-left:3px solid var(--or);padding-left:1.4rem"><blockquote style="font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,3.6vw,2.3rem);color:var(--or-clair);line-height:1.3">« Il faut tout un village pour élever un enfant. »</blockquote><figcaption style="font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin-top:.6rem">Proverbe africain</figcaption></figure>
+      <p class="lead" style="margin-bottom:2.6rem">Entre Deux Nuages réunit dans un même lieu des publics qu'on traite d'ordinaire séparément : seniors autonomes, jeunes de 11 à 25 ans, dont des jeunes confiés à l'aide sociale à l'enfance, familles monoparentales, jeunes travailleurs et personnes en reconstruction. On ajoute seulement ce qui manque, de la vie et des services, sans rien retirer à ce qui fait l'âme du lieu : le silence, la montagne, l'air et la beauté de la nature.</p>
+    </div>
+
+    <div class="enter" style="margin-bottom:2.6rem">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:var(--or-clair);margin-bottom:1rem">Un principe simple organise le site</h3>
+      <div class="two-col">
+        <p class="muted">Le bâtiment <b style="color:var(--creme)">A</b> accueille ceux qui vont et viennent : les visiteurs, le tourisme. Le bâtiment <b style="color:var(--creme)">D</b> accueille ceux qui restent : la vie à l'année. Entre les deux, les bâtiments <b style="color:var(--creme)">B et C</b> portent du logement mixte.</p>
+        <p class="muted">C'est cet équilibre entre accueil et vie permanente qui fait du site un véritable lieu de vie, et non un simple ensemble rénové. Deux lieux donnent le ton et doivent resplendir : la conciergerie, à l'entrée, et le restaurant panoramique, au sommet. L'un ouvre la porte, l'autre ouvre le regard.</p>
+      </div>
+      <div class="ba">
+        <figure><div class="label">Aujourd'hui</div><div class="photo"><img src="img/dernier-etage.jpg" alt="Le dernier étage brut, face à la mer de nuages"></div><figcaption class="cap">Le dernier étage, face à la mer de nuages</figcaption></figure>
+        <figure><div class="label">Demain</div><div class="photo"><img src="img/restaurant.jpg" alt="Le restaurant panoramique chaleureux, ouvert à tous"></div><figcaption class="cap">Le restaurant panoramique, ouvert à tous · image d'inspiration</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="building-list enter">
+      <div class="bld"><h4>Bâtiment A, Accueil &amp; tourisme</h4><p>Conciergerie, café associatif, salle de sport ouverte aux voisins et aux aînés. Le pôle tourisme du site.</p></div>
+      <div class="bld"><h4>Bâtiment C, Logements</h4><p>Un logement familial, un bureau partagé et de petits logements, réalisés par phases.</p></div>
+      <div class="bld"><h4>Bâtiment D (ou B), La vie à l'année</h4><p>Clé de voûte du projet : un lieu de vie simple, inspiré du Lieu intergénérationnel de vie ensemble (LIVE) de Bonnefond, en Corrèze. Seniors autonomes, jeunes de l'ASE et jeunes travailleurs y partagent le quotidien autour des repas et des ateliers. Le choix entre les bâtiments D et B se fera selon l'étude de faisabilité.</p></div>
+      <div class="bld"><h4>Bâtiment B, Logements</h4><p>Plusieurs logements, dont le nombre exact se précisera avec l'étude de faisabilité.</p></div>
+      <div class="bld"><h4>Les terrains</h4><p>Stationnement, jardins et trame verte paysagère.</p></div>
+    </div>
+
+    <div class="enter" style="margin-top:2.6rem;background:rgba(201,162,75,.06);border-left:3px solid var(--or);padding:1.6rem 1.8rem;border-radius:0 4px 4px 0">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;color:var(--or-clair);margin-bottom:.6rem">Les Maisons Marguerite, le cœur humain du projet</h3>
+      <p class="muted">Une colocation pour personnes âgées autonomes, alternative chaleureuse à la maison de retraite. Chacun dispose de sa chambre, mais partage la cuisine, le salon, les repas et le jardin, avec une présence bienveillante au quotidien, sans médicalisation. Pour celles et ceux qui ne veulent plus rester seuls chez eux, mais n'ont pas leur place en EHPAD. Deux Maisons Marguerite apporteraient une réponse qui manque aujourd'hui en Matheysine.</p>
+    </div>
+
+    <div class="enter" style="margin-top:3rem">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:var(--or-clair);margin-bottom:.5rem">Des lieux d'activité qui sont aussi des lieux d'apprentissage</h3>
+      <p class="muted" style="max-width:62ch;margin-bottom:1.4rem">Chaque activité du site est un vrai commerce, avec de vrais clients, tenu en partie par des jeunes en formation, des personnes en reconversion ou en insertion, accompagnés par des professionnels et des aînés qui transmettent leur savoir-faire.</p>
+      <div class="activity-grid">
+        <div class="act"><b>Conciergerie d'application</b><span>Accueil des résidents et des touristes, gestion des locations.</span></div>
+        <div class="act"><b>Café associatif, épicerie, laverie</b><span>Le cœur de la vie quotidienne du site.</span></div>
+        <div class="act"><b>Cantine &amp; boulangerie</b><span>Cuisine locale et de saison, ouverte à tous.</span></div>
+        <div class="act"><b>Restaurant panoramique</b><span>Au sommet, face aux sommets : produits du terroir et des fermes du plateau, ouvert à tous.</span></div>
+        <div class="act"><b>Bien-être &amp; sport</b><span>Spa, salle de sport, activités ouvertes aux habitants du plateau.</span></div>
+        <div class="act"><b>Bureau de santé partagé</b><span>Des professionnels de santé qui se relaient sur place.</span></div>
+        <div class="act"><b>Ateliers</b><span>Entretien mécanique, espaces verts, travaux manuels, transmission des gestes.</span></div>
+        <div class="act"><b>Studios créatifs</b><span>Numérique et IA, podcast, musique.</span></div>
+        <div class="act"><b>Séminaires &amp; retraites</b><span>Accueil d'entreprises et de créatifs en quête de calme et de sens.</span></div>
+        <div class="act"><b>Plein air</b><span>Terrains d'activités sur les anciens courts de tennis, aire de jeux pour les enfants.</span></div>
+        <div class="act"><b>Galerie du territoire</b><span>Exposition et vente des photographes, artistes et créateurs de la Matheysine.</span></div>
+      </div>
+    </div>
+
+    <div class="enter" style="margin-top:3rem">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:var(--or-clair);margin-bottom:.4rem">Imaginer le lieu</h3>
+      <p class="muted" style="margin-bottom:.4rem">Le tourisme et la conciergerie apportent des revenus. L'habitat à l'année et les activités ouvertes au public donnent au lieu sa raison d'être sociale. Les deux se financent mutuellement.</p>
+      <div class="photo-grid">
+        <figure><div class="photo" style="aspect-ratio:3/2"><img src="img/spa.jpg" alt="Spa face aux montagnes"></div><figcaption class="cap">Bien-être, face aux sommets · inspiration</figcaption></figure>
+        <figure><div class="photo" style="aspect-ratio:3/2"><img src="img/interieur-table.jpg" alt="Grande table partagée dans un intérieur chaleureux en bois"></div><figcaption class="cap">La vie commune, autour d'une table · inspiration</figcaption></figure>
+        <figure><div class="photo" style="aspect-ratio:3/2"><img src="img/interieur-salon.jpg" alt="Salon chaleureux en bois"></div><figcaption class="cap">Des communs chaleureux · inspiration</figcaption></figure>
+        <figure><div class="photo" style="aspect-ratio:3/2"><img src="img/matheysine-ete.jpg" alt="Les lacs de la Matheysine en été"></div><figcaption class="cap">La Matheysine en été, à deux pas</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILIERS -->
+<section id="piliers" class="nuit-profond">
+  <div class="wrap">
+    <div class="enter">
+      <div class="eyebrow">Cinq piliers</div>
+      <h2 class="section-title">Et parce qu'on y vit ensemble,<span class="script">on y apprend les uns des autres</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar enter"><div class="n">01</div><h3>Apprendre par l'expérimentation</h3><p>On ne découvre pas qui l'on est assis derrière un bureau. On le découvre en vivant, en créant, en se trompant, en recommençant, en construisant des projets réels.</p></div>
+      <div class="pillar enter"><div class="n">02</div><h3>Découvrir sa place avant de choisir sa voie</h3><p>Avant de choisir un métier, chacun doit pouvoir découvrir ce qui lui donne de l'énergie, ce qui le passionne, ce dans quoi il apporte naturellement de la valeur.</p></div>
+      <div class="pillar enter"><div class="n">03</div><h3>Créer des liens de transmission entre les générations</h3><p>Chaque jeune accompagné par un aîné, chaque aîné accompagnant un jeune. Ils apprennent ensemble et prennent soin l'un de l'autre. La transmission redevient naturelle.</p></div>
+      <div class="pillar enter"><div class="n">04</div><h3>Donner à chacun une responsabilité réelle</h3><p>L'autonomie ne s'enseigne pas. Elle se construit grâce à de vraies responsabilités, adaptées à l'âge et aux capacités de chacun, avec de vrais clients et de vraies conséquences.</p></div>
+      <div class="pillar enter"><div class="n">05</div><h3>Faire de la vie quotidienne le premier lieu d'apprentissage</h3><p>Les repas, les discussions, les moments difficiles, les réussites, les liens. Sans cette vie partagée, l'écosystème perd son sens. La vie devient l'école.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉDUCATION -->
+<section id="education" class="nuit-doux">
+  <div class="wrap">
+    <div class="enter">
+      <div class="eyebrow">La racine du projet</div>
+      <h2 class="section-title">L'éducation,<span class="script">la racine du projet</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="edu-split">
+      <div class="enter">
+        <p>Entre Deux Nuages est né d'une conviction éducative : chacun apprend en faisant, et chacun a quelque chose à transmettre.</p>
+        <p>En cherchant comment donner vie à cette idée, j'ai été accompagnée par Gaïa et par Ronalpia. C'est ainsi que j'ai découvert les écoles ETRE, les Écoles de la transition écologique. Ce réseau national forme gratuitement des jeunes en quête de voie et des personnes en reconversion aux métiers manuels de demain, à travers des parcours courts et concrets, de quelques semaines à quelques mois. On m'avait proposé de candidater à leur incubateur. Ce n'était pas encore le moment, mais l'idée ne m'a plus quittée.</p>
+        <p>À Saint-Honoré 1500, j'imagine un lieu où l'on pourrait venir quelques semaines ou quelques mois pour découvrir des métiers qui ont du sens : la construction bois, le maraîchage, la cuisine, l'accueil, l'artisanat. Un lieu pour essayer, se tromper parfois, et repartir avec une direction.</p>
+        <p>Beaucoup de jeunes et d'adultes cherchent aujourd'hui autre chose qu'un simple emploi : un travail qui a du sens, ancré dans un territoire. C'est ce que ce projet veut leur offrir.</p>
+        <p>J'ai échangé avec L'Outil en Main, qui initie les jeunes aux métiers manuels aux côtés d'artisans à la retraite. L'antenne la plus proche se trouve à Grenoble : il n'en existe aucune dans la Matheysine. Le réseau s'est montré ouvert à l'idée d'accompagner la création d'une antenne à Saint-Honoré, pour que la transmission entre générations prenne racine ici.</p>
+        <div class="edu-links">
+          <a href="https://reseau-etre.com" target="_blank" rel="noopener noreferrer">Réseau ETRE</a>
+          <a href="https://www.loutilenmain.fr" target="_blank" rel="noopener noreferrer">L'Outil en Main</a>
+        </div>
+      </div>
+      <div class="enter">
+        <figure class="edu-img">
+          <img src="img/atelier-bois.jpg" alt="Un artisan âgé transmet un geste de tournage sur bois à une jeune femme dans un atelier">
+        </figure>
+      </div>
+    </div>
+    <div class="edu-note enter">
+      <p>Le savoir-faire d'AtticorA couvre un éventail de métiers rare : construction bois, menuiserie, maraîchage, accueil, gestion de lieux de vie. Je ne vous connais pas encore assez pour l'affirmer, mais un volet social et éducatif pourrait peut-être venir comme une cerise sur le gâteau, en plus de tout ce que vous faites déjà.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RÔLES -->
+<section>
+  <div class="wrap">
+    <div class="enter">
+      <div class="eyebrow">Chacun retrouve sa place</div>
+      <h2 class="section-title">Personne n'est<span class="script">un simple bénéficiaire</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="role-grid">
+      <div class="role enter"><h3>Les enfants</h3><p>Non pas de simples bénéficiaires. Ils créent, imaginent, organisent, accueillent, proposent. Ils découvrent qu'ils peuvent déjà être utiles à une communauté. L'autonomie ne s'enseigne pas : elle se construit par de vraies responsabilités adaptées à leur âge.</p></div>
+      <div class="role enter"><h3>Les jeunes</h3><p>Des jeunes atypiques, passés par l'ASE, en décrochage, qui ne trouvent pas leur place dans le système actuel. On ne leur dit pas quel métier choisir : on leur donne les moyens de construire leur avenir : expériences, responsabilités, stabilité, relations, logement, temps et confiance.</p></div>
+      <div class="role enter"><h3>Les personnes âgées</h3><p>Indispensables. Elles deviennent mentors. Chaque aîné accompagne un jeune, et retrouve un rôle essentiel. Les Maisons Marguerite leur offrent une vie en commun choisie, loin de l'isolement.</p></div>
+      <div class="role enter"><h3>Les familles &amp; les visiteurs</h3><p>Familles monoparentales, jeunes travailleurs, propriétaires et touristes : la conciergerie sert tout le monde, à l'année comme en saison. Les logements ne servent pas qu'à dormir, ils permettent une vie commune.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TERRITOIRE -->
+<section id="territoire" class="nuit-doux">
+  <div class="wrap">
+    <div class="enter">
+      <div class="eyebrow">Le territoire</div>
+      <h2 class="section-title">Faire rayonner<span class="script">la Matheysine</span></h2>
+      <div class="rule"></div>
+      <p class="lead" style="margin-bottom:2.2rem">L'ambition dépasse le site : faire de Saint-Honoré 1500 une vitrine pour tout le plateau et pour l'Alpe du Grand Serre, un lieu vivant à l'année face au recul de la neige en moyenne montagne. À chaque étape, le projet fait travailler l'économie locale : artisans du bâtiment, producteurs, boulangers, professionnels de santé, artistes et jeunes du territoire. Chaque euro dépensé sur le site irrigue la Matheysine.</p>
+    </div>
+    <figure class="enter" style="margin-bottom:2.6rem"><div class="photo band-photo"><img src="img/territoire-coucher.jpg" alt="Le plateau matheysin au coucher du soleil, vallée et sommets"></div><figcaption class="cap">Le plateau matheysin, au cœur des Alpes</figcaption></figure>
+    <div class="feature-grid">
+      <div class="feature enter"><div class="tag">Deux versants vivants</div><h3>Avancer avec l'Alpe du Grand Serre</h3><p>Les deux stations, liées dès l'origine, ont tout intérêt à avancer ensemble : animations communes, liaison hivernale en dameuse, offre touristique partagée, vie associative qui circule de l'une à l'autre.</p></div>
+      <div class="feature enter"><div class="tag">Un événement</div><h3>Concours &amp; festival</h3><p>Un concours national d'architecture pour la requalification du site, et un festival annuel à taille humaine, autour de l'art urbain, de la musique et d'ateliers ouverts aux jeunes du territoire, respectueux du lieu et de ses habitants.</p></div>
+      <div class="feature enter"><div class="tag">Un projet porté par le territoire</div><h3>Repris par des gens d'ici</h3><p>Le site doit être repris par des acteurs du plateau qui font déjà vivre le tissu économique local et emploient localement, plutôt que par un investisseur venu d'ailleurs qui découvrirait le lieu sans le connaître.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MONTAGE -->
+<section id="montage" class="nuit-profond">
+  <div class="wrap">
+    <div class="enter">
+      <div class="eyebrow">Le montage envisagé</div>
+      <h2 class="section-title">Non pas un financeur unique,<span class="script">mais une alliance</span></h2>
+      <div class="rule"></div>
+      <p class="lead" style="margin-bottom:2.4rem">Je ne peux pas, et ne veux pas, porter seule cette acquisition. L'objectif est de réunir un tour de table d'acteurs économiques de la Matheysine, qui formeraient ensemble le premier conseil et piloteraient la renaissance du site. Le montage à l'étude offre trois portes d'entrée aux partenaires, selon ce que chacun souhaite apporter.</p>
+    </div>
+    <div class="gov-grid">
+      <div class="gov enter"><div class="tag">Le collectif</div><h3>SCIC Entre Deux</h3><p>Services, animation, gouvernance partagée. Locataire des bâtiments, elle fait vivre le lieu au quotidien.</p></div>
+      <div class="gov enter"><div class="tag">Les murs</div><h3>SCI Entre Deux Nuages</h3><p>Propriétaire des murs : acquisition et réhabilitation du site.</p></div>
+      <div class="gov enter"><div class="tag">Les financeurs</div><h3>SCA foncière</h3><p>Le véhicule des financeurs qui souhaitent investir dans la réhabilitation du site.</p></div>
+    </div>
+    <p class="muted enter" style="max-width:66ch;margin-bottom:2.4rem">Un fonds de dotation pourrait compléter l'ensemble pour recevoir dons et mécénat, et une communauté de membres fondateurs, habitants, amoureux du lieu, artistes, anciens de la station, participer à une levée de fonds citoyenne. Une association fera vivre le lieu au quotidien : les structures donnent au projet sa solidité, l'association lui donne son âme.</p>
+
+    <div class="enter">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;color:var(--or-clair);margin-bottom:.4rem">Un modèle économique à plusieurs leviers</h3>
+      <div class="table-scroll">
+        <table class="levers">
+          <thead><tr><th>Ressources</th><th>Ce qu'elles financent</th></tr></thead>
+          <tbody>
+            <tr><td>Investissement privé et citoyen, via la foncière</td><td>L'acquisition et la réhabilitation du site.</td></tr>
+            <tr><td>Financements publics (Fonds vert, volet recyclage des friches)</td><td>Le déficit d'opération propre à toute réhabilitation, avec l'accord de la collectivité.</td></tr>
+            <tr><td>Revenus d'exploitation</td><td>L'équilibre à l'année : conciergerie, logements, restaurant, services, spa.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:1.2rem">Le tourisme et la conciergerie apportent des revenus ; l'habitat à l'année et les activités ouvertes au public donnent au lieu sa raison d'être sociale. Les deux se financent mutuellement. Seul un projet d'ensemble peut mobiliser le Fonds vert : une vente morcelée ne le permettrait pas.</p>
+    </div>
+
+    <div class="enter" style="margin-top:3rem">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;color:var(--or-clair);margin-bottom:1rem">Ce qui est déjà engagé</h3>
+      <div class="done-list">
+        <div class="done"><span><b>Fonds vert 2027</b> (recyclage des friches) : dossier en préparation, échanges en cours avec la DDT de l'Isère.</span></div>
+        <div class="done"><span><b>Urbanisme :</b> demande de certificat d'urbanisme opérationnel en préparation.</span></div>
+        <div class="done"><span><b>Territoire :</b> premiers échanges avec la mairie et la communauté de communes, contacts avec l'Alpe du Grand Serre et un charpentier local.</span></div>
+        <div class="done"><span><b>Communication :</b> contacts pris avec un producteur et un reporter, série vidéo sur les fresques en cours.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUI SUIS-JE -->
+<section>
+  <div class="wrap wrap-narrow enter">
+    <div class="eyebrow">Qui suis-je</div>
+    <div class="rule"></div>
+    <p class="me">Amoureuse de montagne, je rêve de redonner vie à un lieu abandonné et de lui offrir une seconde chance. Ce lieu est apparu sur mon écran à une période difficile de ma vie, et il ne m'a jamais quittée. Je crois que chacun peut laisser une trace là où il vit. La mienne, j'aimerais qu'elle soit celle-ci : faire de Saint-Honoré 1500 un lieu paisible, où l'on se retrouve, où l'on vit ensemble et où l'on prend soin les uns des autres.</p>
+    <div class="me-sign">Marina Charmes</div>
+  </div>
+</section>
+
+<!-- REJOINDRE -->
+<section id="rejoindre" class="nuit-doux">
+  <div class="wrap enter">
+    <div class="eyebrow">Rejoindre le projet</div>
+    <h2 class="section-title">Chacun porte<span class="script">une partie du projet</span></h2>
+    <div class="rule"></div>
+    <p class="lead">Je cherche une alliance : des acteurs qui font déjà vivre le territoire et veulent écrire avec nous la suite de cette histoire. Entre Deux Nuages orchestre l'ensemble.</p>
+    <div class="partners">
+      <span>Collectivités</span><span>Coopératives &amp; acteurs du territoire</span><span>Foncières à impact</span><span>Promoteurs</span><span>Entreprises</span><span>Fondations</span><span>Partenaires engagés</span><span>Futurs habitants</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="nuit-profond">
+  <div class="wrap enter">
+    <div class="eyebrow">Contact</div>
+    <h2 class="section-title">Vous rêvez, vous aussi,<span class="script">d'une société plus humaine ?</span></h2>
+    <div class="rule"></div>
+    <p class="lead">Écrivez-moi. Ce projet ne répond pas seulement à un problème : il propose une autre manière de vivre ensemble.</p>
+    <form id="contactForm" novalidate>
+      <div>
+        <label for="nom">Votre nom</label>
+        <input type="text" id="nom" name="nom" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="email">Votre email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div>
+        <label for="message">Votre message</label>
+        <textarea id="message" name="message" placeholder="Dites-moi ce qui vous touche dans ce projet…" required></textarea>
+      </div>
+      <button type="submit" class="btn">Envoyer mon message</button>
+      <p class="form-msg" id="formMsg" hidden>✦ Merci, votre message est prêt. Écrivez-moi directement à l'adresse ci-dessous pour que nous échangions.</p>
+    </form>
+    <p class="contact-mail">Ou directement : <b>projet.entre2nuages@gmail.com</b></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Entre Deux Nuages" style="width:150px;height:auto;margin:0 auto 1rem">
+    <p><em>« Le public connaît l'histoire du gâchis. Écrivons ensemble celle de la renaissance. »</em></p>
+    <p style="margin-top:1rem">Marina Charmes · Porteuse du projet · Saint-Honoré 1500</p>
+    <p><b style="color:var(--or-clair);user-select:all">projet.entre2nuages@gmail.com</b></p>
+    <p class="fine">Ce site présente une ébauche du projet Entre Deux Nuages : les visuels, plans et aménagements sont des images d'intention, non contractuelles, et ne représentent pas l'état réel ni définitif du site. Les photographies et images d'inspiration restent la propriété de leurs auteurs respectifs.</p>
+    <p class="fine" style="margin-top:.8rem">© 2026 Marina Charmes · Tous droits réservés · Reproduction et diffusion interdites sans l'accord écrit de l'autrice.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function fillStars(el,n,topMax){
+      if(!el)return;var html='';
+      for(var i=0;i<n;i++){
+        var size=(Math.random()*1.6+0.6).toFixed(2);
+        var left=(Math.random()*100).toFixed(2);
+        var top=(Math.random()*topMax).toFixed(2);
+        var dur=(Math.random()*3.5+3).toFixed(2);
+        var delay=(Math.random()*5).toFixed(2);
+        var mn=(Math.random()*0.12+0.06).toFixed(2);
+        var mx=(Math.random()*0.35+0.4).toFixed(2);
+        html+='<span class="star" style="width:'+size+'px;height:'+size+'px;left:'+left+'%;top:'+top+'%;--d:'+dur+'s;--delay:'+delay+'s;--min:'+mn+';--max:'+mx+'"></span>';
+      }
+      el.innerHTML=html;
+    }
+    if(!reduce){
+      fillStars(document.getElementById('introStars'),80,100);
+      fillStars(document.getElementById('stars'),46,62);
+    }
+    var btn=document.getElementById('navBtn'),menu=document.getElementById('menu');
+    btn.addEventListener('click',function(){
+      var open=menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});
+    },{threshold:.12});
+    document.querySelectorAll('.enter').forEach(function(el){io.observe(el);});
+
+    var form=document.getElementById('contactForm'),msg=document.getElementById('formMsg');
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(form.checkValidity()){msg.hidden=false;form.querySelector('button').textContent='Message prêt ✦';}
+      else{form.reportValidity();}
+    });
+  })();
+</script>
